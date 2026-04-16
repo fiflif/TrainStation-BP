@@ -2,6 +2,8 @@
 using System.Data;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
+using ZeleznicnaStanica.Interfaces.Services;
+using ZeleznicnaStanica.Services;
 using ZeleznicnaStanica.ViewModels;
 using ZeleznicnaStanica.Views;
 
@@ -16,6 +18,7 @@ namespace ZeleznicnaStanica
         {
             var serviceCollection = new ServiceCollection();
 
+            serviceCollection.AddSingleton<IPlcService, PlcService>();
             serviceCollection.AddSingleton<MainWindowViewModel>();
             serviceCollection.AddSingleton<MainWindow>();
             
@@ -23,6 +26,7 @@ namespace ZeleznicnaStanica
             
             var mainWindow = serviceProvider.GetRequiredService<MainWindow>();
             mainWindow.Show();
+            
             
             base.OnStartup(e);
         }
