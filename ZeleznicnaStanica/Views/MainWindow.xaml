@@ -3,10 +3,114 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ZeleznicnaStanica"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Virtuálna železničná stanica"
+        WindowState="Maximized"
+        Background="#1a1a2e">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="6*"/>
+            <RowDefinition Height="4*"/>
+        </Grid.RowDefinitions>
 
+        <!-- Top 60% - Track schematic -->
+        <Viewbox Grid.Row="0" Stretch="Uniform">
+            <Canvas x:Name="StationCanvas"
+                    Width="2560"
+                    Height="700"
+                    Background="#1a1a2e"
+                    ClipToBounds="True">
+
+                <!-- Main track 1 (top) -->
+                <Line X1="200" Y1="320"
+                      X2="2360" Y2="320"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Main track 2 (bottom) -->
+                <Line X1="200" Y1="360"
+                      X2="2360" Y2="360"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Platform 1 track -->
+                <Line X1="750" Y1="220"
+                      X2="1810" Y2="220"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Platform 2 track -->
+                <Line X1="750" Y1="460"
+                      X2="1810" Y2="460"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Left crossover (Z shape) -->
+                <Line X1="300" Y1="320"
+                      X2="450" Y2="360"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Right crossover (mirrored Z) -->
+                <Line X1="2110" Y1="360"
+                      X2="2260" Y2="320"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Left platform 1 branch -->
+                <Line X1="550" Y1="320"
+                      X2="750" Y2="220"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Left platform 2 branch -->
+                <Line X1="550" Y1="360"
+                      X2="750" Y2="460"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Right platform 1 branch -->
+                <Line X1="1810" Y1="220"
+                      X2="2010" Y2="320"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Right platform 2 branch -->
+                <Line X1="1810" Y1="460"
+                      X2="2010" Y2="360"
+                      Stroke="White"
+                      StrokeThickness="3"/>
+
+                <!-- Platform 1 label -->
+                <TextBlock Canvas.Left="1100" Canvas.Top="180"
+                           Text="Nástupište 1"
+                           Foreground="#aaaacc"
+                           FontSize="16"/>
+
+                <!-- Platform 2 label -->
+                <TextBlock Canvas.Left="1100" Canvas.Top="472"
+                           Text="Nástupište 2"
+                           Foreground="#aaaacc"
+                           FontSize="16"/>
+
+            </Canvas>
+        </Viewbox>
+
+        <!-- Bottom 40% - Control panel -->
+        <Border Grid.Row="1"
+                Background="#12122a"
+                BorderBrush="#2a2a4a"
+                BorderThickness="0,2,0,0">
+            <Grid>
+                <TextBlock Text="Control Panel"
+                           Foreground="#aaaacc"
+                           FontSize="18"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+            
     </Grid>
 </Window>
+
+<!-- TODO: Separate views for station layout and control panel -->  
