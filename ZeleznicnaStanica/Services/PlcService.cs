@@ -10,8 +10,6 @@ namespace ZeleznicnaStanica.Services
         private bool _isConnected;
 
         public bool IsConnected => _isConnected;
-        public event Action<string>? OnError;
-        public event Action<bool>? OnConnectionChanged;
 
         public PlcService()
         {
@@ -23,14 +21,27 @@ namespace ZeleznicnaStanica.Services
             try
             {
                 _plc.Connect();
+
+                // S7ProSim connects to the COM object even when PLCSim isn't running,
+                // so we verify the actual PLC state before declaring success
+                string state = _plc.GetState();
+                if (!state.Trim().ToLower().Contains("run"))
+                {
+                    _plc.Disconnect();
+                    _isConnected = false;
+                    throw new InvalidOperationException($"PLCSim is not running (state: {state}). Start the simulation first.");
+                }
+
                 _isConnected = true;
-                OnConnectionChanged?.Invoke(true);
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
                 _isConnected = false;
-                OnError?.Invoke($"Connection failed: {ex.Message}");
-                OnConnectionChanged?.Invoke(false);
+                throw new InvalidOperationException($"Connection failed: {ex.Message}", ex);
             }
         }
 
@@ -40,17 +51,17 @@ namespace ZeleznicnaStanica.Services
             {
                 _plc.Disconnect();
                 _isConnected = false;
-                OnConnectionChanged?.Invoke(false);
             }
             catch (Exception ex)
             {
-                OnError?.Invoke($"Disconnect failed: {ex.Message}");
+                throw new InvalidOperationException($"Disconnect failed: {ex.Message}", ex);
             }
         }
 
         public bool ReadOutput(int byteAddress, int bitAddress)
         {
-            if (!_isConnected) return false;
+            if (!_isConnected)
+                throw new InvalidOperationException("Cannot read: PLC is not connected.");
             try
             {
                 object value = false;
@@ -60,14 +71,14 @@ namespace ZeleznicnaStanica.Services
             }
             catch (Exception ex)
             {
-                OnError?.Invoke($"Read failed: {ex.Message}");
-                return false;
+                throw new InvalidOperationException($"Read failed at Q{byteAddress}.{bitAddress}: {ex.Message}", ex);
             }
         }
 
         public void WriteInput(int byteAddress, int bitAddress, bool value)
         {
-            if (!_isConnected) return;
+            if (!_isConnected)
+                throw new InvalidOperationException("Cannot write: PLC is not connected.");
             try
             {
                 object val = value;
@@ -75,7 +86,7 @@ namespace ZeleznicnaStanica.Services
             }
             catch (Exception ex)
             {
-                OnError?.Invoke($"Write failed: {ex.Message}");
+                throw new InvalidOperationException($"Write failed at I{byteAddress}.{bitAddress}: {ex.Message}", ex);
             }
         }
     }
