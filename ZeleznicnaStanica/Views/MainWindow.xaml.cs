@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Input;
 using ZeleznicnaStanica.ViewModels;
 
 namespace ZeleznicnaStanica.Views
@@ -13,5 +12,3 @@ namespace ZeleznicnaStanica.Views
         }
     }
 }
-
-//TODO: Split main view control panel/station.  

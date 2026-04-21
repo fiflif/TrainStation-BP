@@ -19,6 +19,8 @@ namespace ZeleznicnaStanica
             serviceCollection.AddSingleton<IPlcService, PlcService>();
             serviceCollection.AddSingleton<MainWindowViewModel>();
             serviceCollection.AddSingleton<MainWindow>();
+            serviceCollection.AddTransient<ControlPanelViewModel>();
+            serviceCollection.AddTransient<TrackViewModel>();
             
             var serviceProvider = serviceCollection.BuildServiceProvider();
             
@@ -29,5 +31,4 @@ namespace ZeleznicnaStanica
             base.OnStartup(e);
         }
     }
-
 }
