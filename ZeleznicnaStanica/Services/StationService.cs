@@ -1,32 +1,20 @@
-﻿using System.Drawing.Printing;
-using CommunityToolkit.Mvvm.ComponentModel;
-using ZeleznicnaStanica.Interfaces.Services;
-using System.Collections.ObjectModel;
+﻿using ZeleznicnaStanica.Interfaces.Services;
 using System.Timers;
-using CommunityToolkit.Mvvm.ComponentModel;
-using ZeleznicnaStanica.Interfaces.Services;
+using ZeleznicnaStanica.Events;
 using ZeleznicnaStanica.Models;
 
 
 namespace ZeleznicnaStanica.Services;
 
-public partial class StationService : ObservableObject, IStationService
+public class StationService : IStationService
 {
+    public event EventHandler<StationStateUpdatedEventArgs> StationStateUpdated;
     private readonly IPlcService _plcService;
     private readonly System.Timers.Timer _pollTimer;
-    
-    [ObservableProperty] private bool _isConnected;
-    [ObservableProperty] private string _connectionStatus = "Disconnected";
 
-    // V1_POS–V8_POS: Q1.4–Q2.3
-    [ObservableProperty] private bool _isV1Switched;
-    [ObservableProperty] private bool _isV2Switched;
-    [ObservableProperty] private bool _isV3Switched;
-    [ObservableProperty] private bool _isV4Switched;
-    [ObservableProperty] private bool _isV5Switched;
-    [ObservableProperty] private bool _isV6Switched;
-    [ObservableProperty] private bool _isV7Switched;
-    [ObservableProperty] private bool _isV8Switched;
+    public bool IsConnected => _plcService.IsConnected;
+    public string ConnectionStatus { get; private set; } = "Disconnected";
+    
     
     public StationService(IPlcService plcService)
     {
@@ -41,13 +29,11 @@ public partial class StationService : ObservableObject, IStationService
         try
         {
             _plcService.Connect();
-            IsConnected = true;
             ConnectionStatus = "Connected";
             _pollTimer.Start();
         }
         catch (Exception ex)
         {
-            IsConnected = false;
             ConnectionStatus = $"Error: {ex.Message}";
         }
     }
@@ -58,7 +44,6 @@ public partial class StationService : ObservableObject, IStationService
         {
             _pollTimer.Stop();
             _plcService.Disconnect();
-            IsConnected = false;
             ConnectionStatus = "Disconnected";
         }
         catch (Exception ex)
@@ -79,18 +64,9 @@ public partial class StationService : ObservableObject, IStationService
             bool v6 = _plcService.ReadOutput(2, 1);
             bool v7 = _plcService.ReadOutput(2, 2);
             bool v8 = _plcService.ReadOutput(2, 3);
-
-            App.Current.Dispatcher.Invoke(() =>
-            {
-                IsV1Switched = v1;
-                IsV2Switched = v2;
-                IsV3Switched = v3;
-                IsV4Switched = v4;
-                IsV5Switched = v5;
-                IsV6Switched = v6;
-                IsV7Switched = v7;
-                IsV8Switched = v8;
-            });
+            
+            var state = new StationState(v1, v2, v3, v4, v5, v6, v7, v8);
+            StationStateUpdated.Invoke(this, new StationStateUpdatedEventArgs(state));
         }
         catch (Exception ex)
         {
