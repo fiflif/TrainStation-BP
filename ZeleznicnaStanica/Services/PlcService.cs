@@ -16,6 +16,8 @@ namespace ZeleznicnaStanica.Services
             _plc = new S7ProSimClass();
         }
 
+        // Problem to explain in BP Connect method sets PLCSim into single scan mode on default
+        
         public void Connect()
         {
             try
@@ -31,7 +33,8 @@ namespace ZeleznicnaStanica.Services
                     _isConnected = false;
                     throw new InvalidOperationException($"PLCSim is not running (state: {state}). Start the simulation first.");
                 }
-
+                
+                _plc.SetScanMode(ScanModeConstants.ContinuousScan);
                 _isConnected = true;
             }
             catch (InvalidOperationException)
