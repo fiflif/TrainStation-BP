@@ -6,41 +6,29 @@ namespace ZeleznicnaStanica.ViewModels;
 
 public partial class ControlPanelViewModel : ObservableObject
 {
-    private readonly IPlcService _plcService;
-    
-    [ObservableProperty]
-    private bool _isConnected;
-        
-    [ObservableProperty]
-    private string _connectionStatus = "Disconnected";
-    
-    public ControlPanelViewModel(IPlcService plcService)
+   private readonly IStationService _stationService;
+   
+   [ObservableProperty] private bool _isConnected = false;
+   [ObservableProperty] private string _connectionStatus = "Disconnected";
+   
+    public ControlPanelViewModel(IStationService stationService)
     {
-        _plcService = plcService;
+        _stationService = stationService;
     }
     
     [RelayCommand]
     private void ToggleConnection()
     {
-        try
+        if (_stationService.IsConnected)
         {
-            if (_isConnected)
-            {
-                _plcService.Disconnect();
-                IsConnected = false;
-                ConnectionStatus = "Disconnected";
-            }
-            else
-            {
-                _plcService.Connect();
-                IsConnected = true;
-                ConnectionStatus = "Connected";
-            }
+            _stationService.Disconnect();
         }
-        catch (Exception ex)
+        else
         {
-            IsConnected = false;
-            ConnectionStatus = $"Error: {ex.Message}";
+            _stationService.Connect();
         }
+        
+        IsConnected = _stationService.IsConnected;
+        ConnectionStatus = _stationService.ConnectionStatus;
     }
 }
