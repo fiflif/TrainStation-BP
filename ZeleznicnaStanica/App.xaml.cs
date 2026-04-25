@@ -17,10 +17,11 @@ namespace ZeleznicnaStanica
             var serviceCollection = new ServiceCollection();
 
             serviceCollection.AddSingleton<IPlcService, PlcService>();
+            serviceCollection.AddSingleton<IStationService, StationService>();
             serviceCollection.AddSingleton<MainWindowViewModel>();
             serviceCollection.AddSingleton<MainWindow>();
-            serviceCollection.AddTransient<ControlPanelViewModel>();
-            serviceCollection.AddTransient<TrackViewModel>();
+            serviceCollection.AddSingleton<ControlPanelViewModel>();
+            serviceCollection.AddSingleton<TrackViewModel>();
             
             var serviceProvider = serviceCollection.BuildServiceProvider();
             
