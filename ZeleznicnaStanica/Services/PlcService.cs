@@ -77,7 +77,7 @@ namespace ZeleznicnaStanica.Services
                 throw new InvalidOperationException($"Read failed at Q{byteAddress}.{bitAddress}: {ex.Message}", ex);
             }
         }
-
+        
         public void WriteInput(int byteAddress, int bitAddress, bool value)
         {
             if (!_isConnected)

@@ -1,20 +1,49 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ZeleznicnaStanica.Models;
 
 public partial class StationState() : ObservableObject
 {
-    // V1_POS–V8_POS: Q1.4–Q2.3
-    [ObservableProperty] private bool _isV1Switched = false;
-    [ObservableProperty] private bool _isV2Switched = false;
-    [ObservableProperty] private bool _isV3Switched = false;
-    [ObservableProperty] private bool _isV4Switched = false;
-    [ObservableProperty] private bool _isV5Switched = false; 
-    [ObservableProperty] private bool _isV6Switched = false; 
-    [ObservableProperty] private bool _isV7Switched = false; 
-    [ObservableProperty] private bool _isV8Switched = false; 
-    
-    public StationState(bool isV1Switched, bool isV2Switched, bool isV3Switched, bool isV4Switched, bool isV5Switched, bool isV6Switched, bool isV7Switched, bool isV8Switched) : this()
+    // ── Switch positions V1_POS–V8_POS (%Q1.4–%Q2.3) ──────────────────────
+    [ObservableProperty] private bool _isV1Switched = false;  // %Q1.4
+    [ObservableProperty] private bool _isV2Switched = false;  // %Q1.5
+    [ObservableProperty] private bool _isV3Switched = false;  // %Q1.6
+    [ObservableProperty] private bool _isV4Switched = false;  // %Q1.7
+    [ObservableProperty] private bool _isV5Switched = false;  // %Q2.0
+    [ObservableProperty] private bool _isV6Switched = false;  // %Q2.1
+    [ObservableProperty] private bool _isV7Switched = false;  // %Q2.2
+    [ObservableProperty] private bool _isV8Switched = false;  // %Q2.3
+
+    // ── Signals N1–N12 (%Q0.0–%Q1.3) — true = clear (green), false = stop (red) ──
+    [ObservableProperty] private bool _isN1Active = false;  // %Q0.0
+    [ObservableProperty] private bool _isN2Active = false;  // %Q0.1
+    [ObservableProperty] private bool _isN3Active = false;  // %Q0.2
+    [ObservableProperty] private bool _isN4Active = false;  // %Q0.3
+    [ObservableProperty] private bool _isN5Active = false;  // %Q0.4
+    [ObservableProperty] private bool _isN6Active = false;  // %Q0.5
+    [ObservableProperty] private bool _isN7Active = false;  // %Q0.6
+    [ObservableProperty] private bool _isN8Active = false;  // %Q0.7
+    [ObservableProperty] private bool _isN9Active  = false; // %Q1.0
+    [ObservableProperty] private bool _isN10Active = false; // %Q1.1
+    [ObservableProperty] private bool _isN11Active = false; // %Q1.2
+    [ObservableProperty] private bool _isN12Active = false; // %Q1.3
+
+    // ── Detectors D1–D12 (%I0.0–%I1.3) — true = section occupied ──────────
+    [ObservableProperty] private bool _isD1Active = false;  // %I0.0
+    [ObservableProperty] private bool _isD2Active = false;  // %I0.1
+    [ObservableProperty] private bool _isD3Active = false;  // %I0.2
+    [ObservableProperty] private bool _isD4Active = false;  // %I0.3
+    [ObservableProperty] private bool _isD5Active = false;  // %I0.4
+    [ObservableProperty] private bool _isD6Active = false;  // %I0.5
+    [ObservableProperty] private bool _isD7Active = false;  // %I0.6
+    [ObservableProperty] private bool _isD8Active = false;  // %I0.7
+    [ObservableProperty] private bool _isD9Active  = false; // %I1.0
+    [ObservableProperty] private bool _isD10Active = false; // %I1.1
+    [ObservableProperty] private bool _isD11Active = false; // %I1.2
+    [ObservableProperty] private bool _isD12Active = false; // %I1.3
+
+    public StationState(bool isV1Switched, bool isV2Switched, bool isV3Switched, bool isV4Switched,
+                        bool isV5Switched, bool isV6Switched, bool isV7Switched, bool isV8Switched) : this()
     {
         _isV1Switched = isV1Switched;
         _isV2Switched = isV2Switched;

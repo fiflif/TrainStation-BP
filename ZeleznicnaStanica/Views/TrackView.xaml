@@ -12,7 +12,6 @@
             <converters:BoolToOpacityConverter x:Key="BoolToOpacity"/>
         </Grid.Resources>
 
-        <!-- Top 60% - Track schematic -->
         <Viewbox Stretch="Uniform">
             <Canvas x:Name="StationCanvas"
                     Width="2560"
@@ -21,93 +20,65 @@
                     ClipToBounds="True">
 
                 <!-- ═══════════════════════════════════════ -->
-                <!--  TRACK 1 — top main line  Y=350        -->
+                <!--  TRACKS                                -->
                 <!-- ═══════════════════════════════════════ -->
-                <Line X1="80"   Y1="350" X2="2480" Y2="350" Stroke="#cccccc" StrokeThickness="3"/>
-
-                <!-- ═══════════════════════════════════════ -->
-                <!--  TRACK 2 — bottom main line  Y=450     -->
-                <!-- ═══════════════════════════════════════ -->
-                <Line X1="80"   Y1="450" X2="2480" Y2="450" Stroke="#cccccc" StrokeThickness="3"/>
-
-                <!-- ═══════════════════════════════════════ -->
-                <!--  TRACK 3 — Platform 1  Y=200           -->
-                <!-- ═══════════════════════════════════════ -->
-                <Line X1="850"  Y1="200" X2="1550" Y2="200" Stroke="#cccccc" StrokeThickness="3"/>
-
-                <!-- ═══════════════════════════════════════ -->
-                <!--  TRACK 4 — Platform 2  Y=600           -->
-                <!-- ═══════════════════════════════════════ -->
-                <Line X1="850"  Y1="600" X2="1550" Y2="600" Stroke="#cccccc" StrokeThickness="3"/>
+                <!-- Track 1: main section up to V8 at X=2200, then short stub to X=2300 -->
+                <Line X1="80"  Y1="350" X2="2200" Y2="350" Stroke="#cccccc" StrokeThickness="3"/>
+                <Line X1="2200" Y1="350" X2="2300" Y2="350" Stroke="#cccccc" StrokeThickness="3"/>
+                <!-- Track 2: main section to V7 at X=1800, stub continues right from X=1800 to X=2300 -->
+                <Line X1="80"  Y1="450" X2="1800" Y2="450" Stroke="#cccccc" StrokeThickness="3"/>
+                <Line X1="1800" Y1="450" X2="2300" Y2="450" Stroke="#cccccc" StrokeThickness="3"/>
+                <Line X1="850" Y1="200" X2="1550" Y2="200" Stroke="#cccccc" StrokeThickness="3"/>
+                <Line X1="850" Y1="600" X2="1550" Y2="600" Stroke="#cccccc" StrokeThickness="3"/>
 
                 <!-- ═══════════════════════════════════════ -->
                 <!--  SWITCH BLADES                         -->
-                <!--  _Normal  = green  #00cc44             -->
-                <!--  _Switched = red   #ff0000             -->
-                <!--  Active = Opacity 1.0, inactive = 0.2  -->
                 <!-- ═══════════════════════════════════════ -->
 
-                <!-- V1: pivot LEFT=(200,350) -->
+                <!-- V1 fixed point X=200 on Track1, diagonal drops to V2 fixed point X=600 on Track2 -->
+                <!-- Diagonal drawn FIRST so switch blades render on top of it -->
+                <Line X1="200" Y1="350" X2="600" Y2="450" Stroke="#cccccc" StrokeThickness="3"/>
+
                 <Line x:Name="V1_Normal"
-                    X1="200" Y1="350" X2="280" Y2="350"
-                    Stroke="#00cc44" StrokeThickness="4"
-                    Opacity="{Binding StationState.IsV1Switched, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                      X1="200" Y1="350" X2="280" Y2="350"
+                      Stroke="#00cc44" StrokeThickness="4"
+                      Opacity="{Binding StationState.IsV1Switched, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
                 <Line x:Name="V1_Switched"
-                      X1="200" Y1="350" X2="300" Y2="400"
+                      X1="200" Y1="350" X2="300" Y2="375"
                       Stroke="#ff0000" StrokeThickness="6"
                       Opacity="{Binding StationState.IsV1Switched, Converter={StaticResource BoolToOpacity}}"/>
 
-                <!-- Fixed connector V1-V2: (200,350)→(400,450) -->
-                <Line X1="200" Y1="350" X2="400" Y2="450"
-                      Stroke="#cccccc" StrokeThickness="3"/>
-
-                <!-- V2: pivot RIGHT=(400,450) -->
                 <Line x:Name="V2_Normal"
-                      X1="400" Y1="450" X2="320" Y2="450"
+                      X1="600" Y1="450" X2="520" Y2="450"
                       Stroke="#00cc44" StrokeThickness="4"
                       Opacity="{Binding StationState.IsV2Switched, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
                 <Line x:Name="V2_Switched"
-                      X1="300" Y1="400" X2="400" Y2="450"
+                      X1="500" Y1="425" X2="600" Y2="450"
                       Stroke="#ff0000" StrokeThickness="6"
                       Opacity="{Binding StationState.IsV2Switched, Converter={StaticResource BoolToOpacity}}"/>
 
-                <!-- V3: pivot RIGHT=(700,350) -->
                 <Line x:Name="V3_Normal"
                       X1="700" Y1="350" X2="820" Y2="350"
                       Stroke="#00cc44" StrokeThickness="4"
                       Opacity="{Binding StationState.IsV3Switched, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
-
-                <!-- Fixed connector V3→Track3 -->
-                <Line X1="700" Y1="350" X2="850" Y2="200"
-                      Stroke="#cccccc" StrokeThickness="3"/>
-
-                <!-- V3 switched - drawn after connector so it renders on top -->
+                <Line X1="700" Y1="350" X2="850" Y2="200" Stroke="#cccccc" StrokeThickness="3"/>
                 <Line x:Name="V3_Switched"
                       X1="700" Y1="350" X2="775" Y2="275"
                       Stroke="#ff0000" StrokeThickness="6"
                       Opacity="{Binding StationState.IsV3Switched, Converter={StaticResource BoolToOpacity}}"/>
 
-                <!-- V4: pivot RIGHT=(700,450) -->
                 <Line x:Name="V4_Normal"
                       X1="700" Y1="450" X2="820" Y2="450"
                       Stroke="#00cc44" StrokeThickness="4"
                       Opacity="{Binding StationState.IsV4Switched, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
-
-                <!-- Fixed connector V4→Track4 -->
-                <Line X1="700" Y1="450" X2="850" Y2="600"
-                      Stroke="#cccccc" StrokeThickness="3"/>
-
-                <!-- V4 switched - drawn after connector so it renders on top -->
+                <Line X1="700" Y1="450" X2="850" Y2="600" Stroke="#cccccc" StrokeThickness="3"/>
                 <Line x:Name="V4_Switched"
                       X1="700" Y1="450" X2="775" Y2="525"
                       Stroke="#ff0000" StrokeThickness="6"
                       Opacity="{Binding StationState.IsV4Switched, Converter={StaticResource BoolToOpacity}}"/>
 
-                <!-- Fixed connector Track3→V5 -->
-                <Line X1="1550" Y1="200" X2="1700" Y2="350"
-                      Stroke="#cccccc" StrokeThickness="3"/>
+                <Line X1="1550" Y1="200" X2="1700" Y2="350" Stroke="#cccccc" StrokeThickness="3"/>
 
-                <!-- V5: pivot LEFT=(1700,350) -->
                 <Line x:Name="V5_Normal"
                       X1="1580" Y1="350" X2="1700" Y2="350"
                       Stroke="#00cc44" StrokeThickness="4"
@@ -117,11 +88,8 @@
                       Stroke="#ff0000" StrokeThickness="6"
                       Opacity="{Binding StationState.IsV5Switched, Converter={StaticResource BoolToOpacity}}"/>
 
-                <!-- Fixed connector Track4→V6 -->
-                <Line X1="1550" Y1="600" X2="1700" Y2="450"
-                      Stroke="#cccccc" StrokeThickness="3"/>
+                <Line X1="1550" Y1="600" X2="1700" Y2="450" Stroke="#cccccc" StrokeThickness="3"/>
 
-                <!-- V6: pivot LEFT=(1700,450) -->
                 <Line x:Name="V6_Normal"
                       X1="1580" Y1="450" X2="1700" Y2="450"
                       Stroke="#00cc44" StrokeThickness="4"
@@ -131,57 +99,191 @@
                       Stroke="#ff0000" StrokeThickness="6"
                       Opacity="{Binding StationState.IsV6Switched, Converter={StaticResource BoolToOpacity}}"/>
 
-                <!-- Fixed connector V7-V8: (2200,450)→(2400,350) -->
-                <Line X1="2200" Y1="450" X2="2400" Y2="350"
-                      Stroke="#cccccc" StrokeThickness="3"/>
+                <!-- V7 fixed point X=1800 on Track2, diagonal rises to V8 fixed point X=2200 on Track1 -->
+                <!-- Diagonal drawn FIRST so switch blades render on top of it -->
+                <Line X1="1800" Y1="450" X2="2200" Y2="350" Stroke="#cccccc" StrokeThickness="3"/>
 
-                <!-- V7: pivot LEFT=(2200,450) -->
                 <Line x:Name="V7_Normal"
-                      X1="2200" Y1="450" X2="2280" Y2="450"
+                      X1="1800" Y1="450" X2="1880" Y2="450"
                       Stroke="#00cc44" StrokeThickness="4"
                       Opacity="{Binding StationState.IsV7Switched, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
                 <Line x:Name="V7_Switched"
-                      X1="2200" Y1="450" X2="2300" Y2="400"
+                      X1="1800" Y1="450" X2="1900" Y2="425"
                       Stroke="#ff0000" StrokeThickness="6"
                       Opacity="{Binding StationState.IsV7Switched, Converter={StaticResource BoolToOpacity}}"/>
 
-                <!-- V8: pivot RIGHT=(2400,350) -->
                 <Line x:Name="V8_Normal"
-                      X1="2320" Y1="350" X2="2400" Y2="350"
+                      X1="2120" Y1="350" X2="2200" Y2="350"
                       Stroke="#00cc44" StrokeThickness="4"
                       Opacity="{Binding StationState.IsV8Switched, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
                 <Line x:Name="V8_Switched"
-                      X1="2300" Y1="400" X2="2400" Y2="350"
+                      X1="2100" Y1="375" X2="2200" Y2="350"
                       Stroke="#ff0000" StrokeThickness="6"
                       Opacity="{Binding StationState.IsV8Switched, Converter={StaticResource BoolToOpacity}}"/>
 
                 <!-- ═══════════════════════════════════════ -->
-                <!--  PLATFORM LABELS                       -->
+                <!--  PLATFORMS                             -->
                 <!-- ═══════════════════════════════════════ -->
+                <Rectangle Canvas.Left="930" Canvas.Top="130"
+                           Width="530" Height="55"
+                           Stroke="#cccccc" StrokeThickness="2" Fill="Transparent"/>
+                <Rectangle Canvas.Left="930" Canvas.Top="615"
+                           Width="530" Height="55"
+                           Stroke="#cccccc" StrokeThickness="2" Fill="Transparent"/>
+                <TextBlock Canvas.Left="1130" Canvas.Top="148" Text="Nástupište 1" Foreground="#aaaacc" FontSize="20"/>
+                <TextBlock Canvas.Left="1130" Canvas.Top="630" Text="Nástupište 2" Foreground="#aaaacc" FontSize="20"/>
 
-                <TextBlock Canvas.Left="1100" Canvas.Top="162"
-                           Text="Nástupište 1"
-                           Foreground="#aaaacc"
-                           FontSize="20"/>
+                <!-- ════════════════════════════════════════════════════════════ -->
+                <!--  SIGNALS AND DETECTORS                                      -->
+                <!--                                                             -->
+                <!--  ALL signals are ABOVE track, mast rises 30px up.           -->
+                <!--                                                             -->
+                <!--  Faces RIGHT → (N1, N2): arm goes right from mast           -->
+                <!--    arm: mast X → mast X+30  at Y-30                        -->
+                <!--    red  Canvas.Left = tip-14  (inner)                       -->
+                <!--    green Canvas.Left = tip     (outer)                      -->
+                <!--                                                             -->
+                <!--  Faces LEFT ← (N3–N12 except N1,N2): arm goes left         -->
+                <!--    arm: mast X-30 → mast X  at Y-30                        -->
+                <!--    green Canvas.Left = tip-14  (outer, furthest left)       -->
+                <!--    red   Canvas.Left = tip     (inner, closer to mast)      -->
+                <!--                                                             -->
+                <!--  All circles Canvas.Top = armY - 7                         -->
+                <!-- ════════════════════════════════════════════════════════════ -->
 
-                <TextBlock Canvas.Left="1100" Canvas.Top="612"
-                           Text="Nástupište 2"
-                           Foreground="#aaaacc"
-                           FontSize="20"/>
+                <!-- ─── N1/D1 — Track 1 (Y=350) X=110, faces RIGHT → ─── -->
+                <Line X1="110" Y1="320" X2="110" Y2="350" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="110" Y1="320" X2="140" Y2="320" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="126" Canvas.Top="313" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN1Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="140" Canvas.Top="313" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN1Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="101" Canvas.Top="346" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="88" Canvas.Top="358" Text="N1/D1" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N2/D2 — Track 2 (Y=450) X=110 — mast DOWN, arm RIGHT → ─── -->
+                <Line X1="110" Y1="450" X2="110" Y2="480" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="110" Y1="480" X2="140" Y2="480" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="126" Canvas.Top="473" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN2Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="140" Canvas.Top="473" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN2Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="101" Canvas.Top="446" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="88" Canvas.Top="424" Text="N2/D2" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N3/D3 — Track 3 (Y=200) X=920, faces LEFT ← ─── -->
+                <Line X1="920" Y1="170" X2="920" Y2="200" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="890" Y1="170" X2="920" Y2="170" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="890" Canvas.Top="163" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN3Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="876" Canvas.Top="163" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN3Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="911" Canvas.Top="196" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="898" Canvas.Top="208" Text="N3/D3" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N4/D4 — Track 1 (Y=350) X=920, faces LEFT ← ─── -->
+                <Line X1="920" Y1="320" X2="920" Y2="350" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="890" Y1="320" X2="920" Y2="320" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="890" Canvas.Top="313" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN4Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="876" Canvas.Top="313" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN4Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="911" Canvas.Top="346" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="898" Canvas.Top="358" Text="N4/D4" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N5/D5 — Track 2 (Y=450) X=920, faces LEFT ← ─── -->
+                <Line X1="920" Y1="420" X2="920" Y2="450" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="890" Y1="420" X2="920" Y2="420" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="890" Canvas.Top="413" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN5Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="876" Canvas.Top="413" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN5Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="911" Canvas.Top="446" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="898" Canvas.Top="458" Text="N5/D5" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N6/D6 — Track 4 (Y=600) X=920, faces LEFT ← ─── -->
+                <Line X1="920" Y1="570" X2="920" Y2="600" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="890" Y1="570" X2="920" Y2="570" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="890" Canvas.Top="563" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN6Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="876" Canvas.Top="563" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN6Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="911" Canvas.Top="596" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="888" Canvas.Top="608" Text="N6/D6" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N7/D7 — Track 3 (Y=200) X=1480 — mast DOWN, arm RIGHT → ─── -->
+                <Line X1="1480" Y1="200" X2="1480" Y2="230" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="1480" Y1="230" X2="1510" Y2="230" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="1496" Canvas.Top="223" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN7Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="1510" Canvas.Top="223" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN7Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="1471" Canvas.Top="196" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="1458" Canvas.Top="174" Text="N7/D7" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N8/D8 — Track 1 (Y=350) X=1480 — mast DOWN, arm RIGHT → ─── -->
+                <Line X1="1480" Y1="350" X2="1480" Y2="380" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="1480" Y1="380" X2="1510" Y2="380" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="1496" Canvas.Top="373" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN8Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="1510" Canvas.Top="373" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN8Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="1471" Canvas.Top="346" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="1458" Canvas.Top="324" Text="N8/D8" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N9/D9 — Track 2 (Y=450) X=1480 — mast DOWN, arm RIGHT → ─── -->
+                <Line X1="1480" Y1="450" X2="1480" Y2="480" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="1480" Y1="480" X2="1510" Y2="480" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="1496" Canvas.Top="473" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN9Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="1510" Canvas.Top="473" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN9Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="1471" Canvas.Top="446" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="1458" Canvas.Top="424" Text="N9/D9" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N10/D10 — Track 4 (Y=600) X=1480 — mast DOWN, arm RIGHT → ─── -->
+                <Line X1="1480" Y1="600" X2="1480" Y2="630" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="1480" Y1="630" X2="1510" Y2="630" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="1496" Canvas.Top="623" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN10Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="1510" Canvas.Top="623" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN10Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="1471" Canvas.Top="596" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="1451" Canvas.Top="574" Text="N10/D10" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N11/D11 — Track 1 (Y=350) X=2250, faces LEFT ← — just right of V8 ─── -->
+                <Line X1="2250" Y1="320" X2="2250" Y2="350" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="2220" Y1="320" X2="2250" Y2="320" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="2220" Canvas.Top="313" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN11Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="2206" Canvas.Top="313" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN11Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="2241" Canvas.Top="346" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="2222" Canvas.Top="358" Text="N11/D11" Foreground="#888899" FontSize="14"/>
+
+                <!-- ─── N12/D12 — Track 2 (Y=450) X=2250 — mast DOWN, arm LEFT ← — on right stub ─── -->
+                <Line X1="2250" Y1="450" X2="2250" Y2="480" Stroke="#cccccc" StrokeThickness="2"/>
+                <Line X1="2220" Y1="480" X2="2250" Y2="480" Stroke="#cccccc" StrokeThickness="2"/>
+                <Ellipse Canvas.Left="2220" Canvas.Top="473" Width="14" Height="14" Fill="#cc0000"
+                         Opacity="{Binding StationState.IsN12Active, Converter={StaticResource BoolToOpacity}, ConverterParameter=invert}"/>
+                <Ellipse Canvas.Left="2206" Canvas.Top="473" Width="14" Height="14" Fill="#00cc44"
+                         Opacity="{Binding StationState.IsN12Active, Converter={StaticResource BoolToOpacity}}"/>
+                <Rectangle Canvas.Left="2241" Canvas.Top="446" Width="18" Height="8" Fill="#ff8800"/>
+                <TextBlock Canvas.Left="2222" Canvas.Top="424" Text="N12/D12" Foreground="#888899" FontSize="14"/>
 
                 <!-- ═══════════════════════════════════════ -->
                 <!--  TEMP COORDINATE GRID - REMOVE LATER   -->
                 <!-- ═══════════════════════════════════════ -->
-                <Line X1="0" Y1="0" X2="0" Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="1.0"/>
-                <TextBlock Canvas.Left="2" Canvas.Top="5" Text="0" Foreground="#ff00ff" FontSize="14" Opacity="1.0"/>
-                <Line X1="200" Y1="0" X2="200" Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
-                <TextBlock Canvas.Left="202" Canvas.Top="5" Text="200" Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
-                <Line X1="400" Y1="0" X2="400" Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
-                <TextBlock Canvas.Left="402" Canvas.Top="5" Text="400" Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
-                <Line X1="600" Y1="0" X2="600" Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
-                <TextBlock Canvas.Left="602" Canvas.Top="5" Text="600" Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
-                <Line X1="800" Y1="0" X2="800" Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
-                <TextBlock Canvas.Left="802" Canvas.Top="5" Text="800" Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
+                <Line X1="0"    Y1="0" X2="0"    Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="1.0"/>
+                <TextBlock Canvas.Left="2"    Canvas.Top="5" Text="0"    Foreground="#ff00ff" FontSize="14" Opacity="1.0"/>
+                <Line X1="200"  Y1="0" X2="200"  Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
+                <TextBlock Canvas.Left="202"  Canvas.Top="5" Text="200"  Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
+                <Line X1="400"  Y1="0" X2="400"  Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
+                <TextBlock Canvas.Left="402"  Canvas.Top="5" Text="400"  Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
+                <Line X1="600"  Y1="0" X2="600"  Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
+                <TextBlock Canvas.Left="602"  Canvas.Top="5" Text="600"  Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
+                <Line X1="800"  Y1="0" X2="800"  Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
+                <TextBlock Canvas.Left="802"  Canvas.Top="5" Text="800"  Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
                 <Line X1="1000" Y1="0" X2="1000" Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
                 <TextBlock Canvas.Left="1002" Canvas.Top="5" Text="1000" Foreground="#ff00ff" FontSize="14" Opacity="0.7"/>
                 <Line X1="1200" Y1="0" X2="1200" Y2="700" Stroke="#ff00ff" StrokeThickness="1" Opacity="0.3"/>
@@ -214,15 +316,14 @@
                 <!-- ═══════════════════════════════════════ -->
                 <!--  SWITCH LABELS                         -->
                 <!-- ═══════════════════════════════════════ -->
-
-                <TextBlock Canvas.Left="184" Canvas.Top="305" Text="V1" Foreground="#888899" FontSize="16"/>
-                <TextBlock Canvas.Left="404" Canvas.Top="475" Text="V2" Foreground="#888899" FontSize="16"/>
-                <TextBlock Canvas.Left="704" Canvas.Top="305" Text="V3" Foreground="#888899" FontSize="16"/>
-                <TextBlock Canvas.Left="704" Canvas.Top="475" Text="V4" Foreground="#888899" FontSize="16"/>
+                <TextBlock Canvas.Left="184"  Canvas.Top="305" Text="V1" Foreground="#888899" FontSize="16"/>
+                <TextBlock Canvas.Left="604"  Canvas.Top="475" Text="V2" Foreground="#888899" FontSize="16"/>
+                <TextBlock Canvas.Left="704"  Canvas.Top="305" Text="V3" Foreground="#888899" FontSize="16"/>
+                <TextBlock Canvas.Left="704"  Canvas.Top="475" Text="V4" Foreground="#888899" FontSize="16"/>
                 <TextBlock Canvas.Left="1704" Canvas.Top="305" Text="V5" Foreground="#888899" FontSize="16"/>
                 <TextBlock Canvas.Left="1704" Canvas.Top="475" Text="V6" Foreground="#888899" FontSize="16"/>
-                <TextBlock Canvas.Left="2204" Canvas.Top="475" Text="V7" Foreground="#888899" FontSize="16"/>
-                <TextBlock Canvas.Left="2404" Canvas.Top="305" Text="V8" Foreground="#888899" FontSize="16"/>
+                <TextBlock Canvas.Left="1784" Canvas.Top="475" Text="V7" Foreground="#888899" FontSize="16"/>
+                <TextBlock Canvas.Left="2150" Canvas.Top="305" Text="V8" Foreground="#888899" FontSize="16"/>
 
             </Canvas>
         </Viewbox>
