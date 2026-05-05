@@ -3,35 +3,111 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:ZeleznicnaStanica.Views"
+             xmlns:ViewModels="clr-namespace:ZeleznicnaStanica.ViewModels"
              mc:Ignorable="d"
-             d:DesignHeight="300" d:DesignWidth="300">
-    <Grid>
-          <!-- Bottom 40% - Control panel -->
-        <Border Background="#12122a"
-                BorderBrush="#2a2a4a"
-                BorderThickness="0,2,0,0">
-            <Grid Margin="16">
+             d:DesignHeight="420" d:DesignWidth="1400">
+
+    <UserControl.Resources>
+
+        <Style x:Key="SwitchToggle" TargetType="ToggleButton">
+            <Setter Property="Foreground"      Value="#aaaacc"/>
+            <Setter Property="FontSize"        Value="14"/>
+            <Setter Property="FontWeight"      Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background"      Value="#1e1e38"/>
+            <Setter Property="Width"           Value="62"/>
+            <Setter Property="Height"          Value="42"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="5" Padding="6,4">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Background" Value="#1a6b3a"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.82"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ActionBtn" TargetType="Button">
+            <Setter Property="Foreground"      Value="White"/>
+            <Setter Property="FontSize"        Value="13"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4" Padding="10,5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.82"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PanelBox" TargetType="Border">
+            <Setter Property="Background"       Value="#0d0d20"/>
+            <Setter Property="BorderBrush"      Value="#2a2a4a"/>
+            <Setter Property="BorderThickness"  Value="1"/>
+            <Setter Property="CornerRadius"     Value="6"/>
+            <Setter Property="Padding"          Value="12,8"/>
+        </Style>
+
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="Foreground"  Value="#555577"/>
+            <Setter Property="FontSize"    Value="11"/>
+            <Setter Property="FontWeight"  Value="Bold"/>
+            <Setter Property="Margin"      Value="0,0,0,6"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Border Background="#0f0f22" BorderBrush="#1e1e38" BorderThickness="0,2,0,0">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <!-- Left side takes remaining space -->
+                <ColumnDefinition Width="*"/>
+                <!-- Right side fixed width, closer to center -->
+                <ColumnDefinition Width="420"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ══════════════════════════════════════════════════════════ -->
+            <!-- LEFT SIDE                                                  -->
+            <!-- ══════════════════════════════════════════════════════════ -->
+            <Grid Grid.Column="0" Margin="14,10,14,10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <!-- Top strip: PLC connection -->
-                <Border Grid.Row="0"
-                        Background="#0d0d1f"
-                        BorderBrush="#2a2a4a"
-                        BorderThickness="1"
-                        CornerRadius="4"
-                        Padding="12,8"
-                        Margin="0,0,0,12">
-                    <StackPanel Orientation="Horizontal"
-                                VerticalAlignment="Center">
+                <!-- ── Connection box ─────────────────────────────────── -->
+                <Border Grid.Row="0" Style="{StaticResource PanelBox}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
 
-                        <!-- Status dot -->
-                        <Ellipse Width="11" Height="11"
-                                 VerticalAlignment="Center"
-                                 Margin="0,0,8,0">
+                        <Ellipse Width="12" Height="12" VerticalAlignment="Center" Margin="0,0,8,0">
                             <Ellipse.Style>
                                 <Style TargetType="Ellipse">
                                     <Setter Property="Fill" Value="#444466"/>
@@ -44,45 +120,21 @@
                             </Ellipse.Style>
                         </Ellipse>
 
-                        <!-- Status text -->
                         <TextBlock Text="{Binding ConnectionStatus}"
-                                   Foreground="#aaaacc"
-                                   FontSize="13"
-                                   VerticalAlignment="Center"
-                                   Margin="0,0,20,0"/>
+                                   Foreground="#aaaacc" FontSize="13"
+                                   VerticalAlignment="Center" Margin="0,0,16,0"/>
 
-                        <!-- Connect / Disconnect button -->
-                        <Button Command="{Binding ToggleConnectionCommand}"
-                                Width="130"
-                                Height="32"
-                                Cursor="Hand">
+                        <Button Command="{Binding ToggleConnectionCommand}" Height="32">
                             <Button.Style>
-                                <Style TargetType="Button">
-                                    <Setter Property="Foreground" Value="White"/>
-                                    <Setter Property="FontSize" Value="13"/>
-                                    <Setter Property="BorderThickness" Value="0"/>
+                                <Style TargetType="Button" BasedOn="{StaticResource ActionBtn}">
+                                    <Setter Property="Content"    Value="Pripojiť"/>
                                     <Setter Property="Background" Value="#1a6b3a"/>
-                                    <Setter Property="Content" Value="Pripojiť"/>
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}"
-                                                        CornerRadius="4"
-                                                        Padding="10,4">
-                                                    <ContentPresenter HorizontalAlignment="Center"
-                                                                      VerticalAlignment="Center"/>
-                                                </Border>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
+                                    <Setter Property="Width"      Value="120"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsConnected}" Value="True">
-                                            <Setter Property="Content" Value="Odpojiť"/>
+                                            <Setter Property="Content"    Value="Odpojiť"/>
                                             <Setter Property="Background" Value="#7a1f1f"/>
                                         </DataTrigger>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Opacity" Value="0.82"/>
-                                        </Trigger>
                                     </Style.Triggers>
                                 </Style>
                             </Button.Style>
@@ -91,20 +143,424 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Bottom area: placeholder for switches/signals controls -->
-                <Border Grid.Row="1"
-                        BorderBrush="#2a2a4a"
-                        BorderThickness="1"
-                        CornerRadius="4">
-                    <TextBlock Text="Výhybky / Návestidlá"
-                               Foreground="#333355"
-                               FontSize="14"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"/>
+                <!-- ── Generator box ──────────────────────────────────── -->
+                <Border Grid.Row="2" Style="{StaticResource PanelBox}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+                        <TextBlock Text="Vlak:" Foreground="#666688" FontSize="13"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+
+                        <ComboBox Width="100" Height="30" Margin="0,0,6,0" FontSize="13"
+                                  VerticalContentAlignment="Center"
+                                  ItemsSource="{Binding Source={x:Static ViewModels:ControlPanelViewModel.TrainTypes}}"
+                                  SelectedItem="{Binding SelectedType}"/>
+
+                        <ComboBox Width="120" Height="30" Margin="0,0,6,0" FontSize="13"
+                                  VerticalContentAlignment="Center"
+                                  ItemsSource="{Binding Source={x:Static ViewModels:ControlPanelViewModel.TrainDirections}}"
+                                  SelectedItem="{Binding SelectedDirection}"/>
+
+                        <TextBox Width="88" Height="30" Margin="0,0,6,0" FontSize="13"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding ManualOrigin, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Odkiaľ"/>
+
+                        <TextBox Width="88" Height="30" Margin="0,0,12,0" FontSize="13"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding ManualDestination, UpdateSourceTrigger=PropertyChanged}"
+                                 ToolTip="Kam"/>
+
+                        <Button Command="{Binding SpawnTrainCommand}"
+                                Content="Pridať" Width="70" Height="30" Margin="0,0,6,0"
+                                Background="#1a6b3a" Style="{StaticResource ActionBtn}"/>
+
+                        <ToggleButton IsChecked="{Binding AutoMode}"
+                                      Width="55" Height="30" Margin="0,0,6,0" Cursor="Hand">
+                            <ToggleButton.Style>
+                                <Style TargetType="ToggleButton">
+                                    <Setter Property="Content"         Value="Auto"/>
+                                    <Setter Property="Foreground"      Value="#aaaacc"/>
+                                    <Setter Property="FontSize"        Value="13"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Background"      Value="#1e1e38"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        CornerRadius="4" Padding="8,4">
+                                                    <ContentPresenter HorizontalAlignment="Center"
+                                                                      VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter Property="Background" Value="#1a6b3a"/>
+                                            <Setter Property="Foreground" Value="White"/>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Opacity" Value="0.82"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ToggleButton.Style>
+                        </ToggleButton>
+
+                        <Button Command="{Binding ClearTrainsCommand}"
+                                Content="Zmazať" Width="70" Height="30"
+                                Background="#7a1f1f" Style="{StaticResource ActionBtn}"/>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- ── Príchody box ────────────────────────────────────── -->
+                <Border Grid.Row="4" Style="{StaticResource PanelBox}">
+                    <StackPanel>
+                        <TextBlock Text="Príchody" Style="{StaticResource SectionLabel}"/>
+
+                        <ItemsControl ItemsSource="{Binding PendingTrains}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding DisplayName}"
+                                                   Foreground="#cc44cc" FontWeight="Bold" FontSize="13"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Origin}"
+                                                   Foreground="#666688" FontSize="13"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Destination}"
+                                                   Foreground="#666688" FontSize="13"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Objective}"
+                                                   Foreground="#aaaaff" FontSize="13">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text"       Value="Priechod"/>
+                                                    <Setter Property="Foreground" Value="#555577"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding StopsAtPlatform}" Value="True">
+                                                            <Setter Property="Text"       Value="Zastávka"/>
+                                                            <Setter Property="Foreground" Value="#00e676"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock Grid.Column="4" Text="{Binding CountdownLabel}"
+                                                   Foreground="#ffaa00" FontSize="13" FontWeight="SemiBold"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Foreground="#2a2a44" FontSize="12" FontStyle="Italic"
+                                   Text="Žiadne vlaky v rade">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding PendingTrains.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- ── Arrivals board box ──────────────────────────────── -->
+                <Border Grid.Row="6" Style="{StaticResource PanelBox}">
+                    <StackPanel>
+                        <TextBlock Text="Vlaky" Style="{StaticResource SectionLabel}"/>
+
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Vlak"     Foreground="#555577" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="1" Text="Odkiaľ"   Foreground="#555577" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="2" Text="Kam"      Foreground="#555577" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="3" Text="Smer"     Foreground="#555577" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="4" Text="Stav"     Foreground="#555577" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="5" Text="Zastávka" Foreground="#555577" FontSize="12" FontWeight="Bold"/>
+                        </Grid>
+
+                        <Rectangle Height="1" Fill="#2a2a4a" Margin="0,0,0,4"/>
+
+                        <ItemsControl ItemsSource="{Binding Trains}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding DisplayName}"
+                                                   Foreground="{Binding Color}"
+                                                   FontWeight="Bold" FontSize="13"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Origin}"
+                                                   Foreground="#aaaacc" FontSize="13"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Destination}"
+                                                   Foreground="#aaaacc" FontSize="13"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Direction}"
+                                                   Foreground="#666688" FontSize="13"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding Status}"
+                                                   Foreground="#ffcc44" FontSize="13"/>
+                                        <TextBlock Grid.Column="5" FontSize="13" FontWeight="SemiBold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text"       Value="Priechod"/>
+                                                    <Setter Property="Foreground" Value="#444466"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding StopsAtPlatform}" Value="True">
+                                                            <Setter Property="Text"       Value="Zastávka"/>
+                                                            <Setter Property="Foreground" Value="#00e676"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </StackPanel>
                 </Border>
 
             </Grid>
-        </Border>
 
-    </Grid>
+            <!-- ══════════════════════════════════════════════════════════ -->
+            <!-- RIGHT SIDE — switches + occupancy                         -->
+            <!-- ══════════════════════════════════════════════════════════ -->
+            <Grid Grid.Column="1" Margin="0,10,14,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- ── Switch buttons box ─────────────────────────────── -->
+                <Border Grid.Row="0" Style="{StaticResource PanelBox}">
+                    <StackPanel>
+                        <TextBlock Text="Výhybky" Style="{StaticResource SectionLabel}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <ToggleButton Content="V1" Margin="0,0,7,0"
+                                          Style="{StaticResource SwitchToggle}"
+                                          IsChecked="{Binding IsV1On, Mode=OneWay}"
+                                          Command="{Binding ToggleV1Command}" ToolTip="Výhybka 1"/>
+                            <ToggleButton Content="V2" Margin="0,0,7,0"
+                                          Style="{StaticResource SwitchToggle}"
+                                          IsChecked="{Binding IsV2On, Mode=OneWay}"
+                                          Command="{Binding ToggleV2Command}" ToolTip="Výhybka 2"/>
+                            <ToggleButton Content="V3" Margin="0,0,7,0"
+                                          Style="{StaticResource SwitchToggle}"
+                                          IsChecked="{Binding IsV3On, Mode=OneWay}"
+                                          Command="{Binding ToggleV3Command}" ToolTip="Výhybka 3"/>
+                            <ToggleButton Content="V4"
+                                          Style="{StaticResource SwitchToggle}"
+                                          IsChecked="{Binding IsV4On, Mode=OneWay}"
+                                          Command="{Binding ToggleV4Command}" ToolTip="Výhybka 4"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ToggleButton Content="V5" Margin="0,0,7,0"
+                                          Style="{StaticResource SwitchToggle}"
+                                          IsChecked="{Binding IsV5On, Mode=OneWay}"
+                                          Command="{Binding ToggleV5Command}" ToolTip="Výhybka 5"/>
+                            <ToggleButton Content="V6" Margin="0,0,7,0"
+                                          Style="{StaticResource SwitchToggle}"
+                                          IsChecked="{Binding IsV6On, Mode=OneWay}"
+                                          Command="{Binding ToggleV6Command}" ToolTip="Výhybka 6"/>
+                            <ToggleButton Content="V7" Margin="0,0,7,0"
+                                          Style="{StaticResource SwitchToggle}"
+                                          IsChecked="{Binding IsV7On, Mode=OneWay}"
+                                          Command="{Binding ToggleV7Command}" ToolTip="Výhybka 7"/>
+                            <ToggleButton Content="V8"
+                                          Style="{StaticResource SwitchToggle}"
+                                          IsChecked="{Binding IsV8On, Mode=OneWay}"
+                                          Command="{Binding ToggleV8Command}" ToolTip="Výhybka 8"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ── Occupancy box ───────────────────────────────────── -->
+                <Border Grid.Row="2" Style="{StaticResource PanelBox}">
+                    <StackPanel>
+                        <TextBlock Text="Obsadenosť" Style="{StaticResource SectionLabel}"/>
+
+                        <!-- T1 -->
+                        <TextBlock Text="T1" Foreground="#aaaacc" FontSize="12"
+                                   FontWeight="Bold" Margin="0,0,0,5"/>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Ellipse Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#00e676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsLT1Occupied}" Value="True">
+                                                    <Setter Property="Fill" Value="#ff3333"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="L-T1" Foreground="#666688" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Ellipse Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#00e676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsT1PlatformOccupied}" Value="True">
+                                                    <Setter Property="Fill" Value="#ff3333"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="T1 Pl." Foreground="#666688" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Ellipse Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#00e676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsRT1Occupied}" Value="True">
+                                                    <Setter Property="Fill" Value="#ff3333"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="R-T1" Foreground="#666688" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- T2 -->
+                        <TextBlock Text="T2" Foreground="#aaaacc" FontSize="12"
+                                   FontWeight="Bold" Margin="0,0,0,5"/>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Ellipse Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#00e676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsLT2Occupied}" Value="True">
+                                                    <Setter Property="Fill" Value="#ff3333"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="L-T2" Foreground="#666688" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Ellipse Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#00e676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsT2PlatformOccupied}" Value="True">
+                                                    <Setter Property="Fill" Value="#ff3333"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="T2 Pl." Foreground="#666688" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Ellipse Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#00e676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsRT2Occupied}" Value="True">
+                                                    <Setter Property="Fill" Value="#ff3333"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="R-T2" Foreground="#666688" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Nástupištia -->
+                        <TextBlock Text="Nástupištia" Foreground="#aaaacc" FontSize="12"
+                                   FontWeight="Bold" Margin="0,0,0,5"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Ellipse Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#00e676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsT3Occupied}" Value="True">
+                                                    <Setter Property="Fill" Value="#ff3333"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="Nást. 1 (T3)" Foreground="#666688" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Ellipse Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="#00e676"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsT4Occupied}" Value="True">
+                                                    <Setter Property="Fill" Value="#ff3333"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="Nást. 2 (T4)" Foreground="#666688" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+
+        </Grid>
+    </Border>
 </UserControl>
