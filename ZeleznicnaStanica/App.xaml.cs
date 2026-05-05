@@ -18,6 +18,9 @@ namespace ZeleznicnaStanica
 
             serviceCollection.AddSingleton<IPlcService, PlcService>();
             serviceCollection.AddSingleton<IStationService, StationService>();
+            serviceCollection.AddSingleton<ITrainService, TrainService>();
+            serviceCollection.AddSingleton<DetectorMapService>();
+            serviceCollection.AddSingleton<TrainJunctionService>();
             serviceCollection.AddSingleton<MainWindowViewModel>();
             serviceCollection.AddSingleton<MainWindow>();
             serviceCollection.AddSingleton<ControlPanelViewModel>();
