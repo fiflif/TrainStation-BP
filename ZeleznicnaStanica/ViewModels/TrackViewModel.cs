@@ -1,5 +1,6 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
 using System.Windows;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ZeleznicnaStanica.Events;
 using ZeleznicnaStanica.Interfaces.Services;
@@ -9,45 +10,44 @@ namespace ZeleznicnaStanica.ViewModels;
 
 public partial class TrackViewModel : ObservableObject, IDisposable
 {
-    private IStationService _stationService;
+    private readonly IStationService _stationService;
+    private readonly ITrainService   _trainService;
+    private readonly DispatcherTimer _animTimer;
 
+    // PLC state — drives switch/signal visuals
     [ObservableProperty] private StationState _stationState = new();
 
-    public ObservableCollection<TrackSegment> TrackSegments { get; } = new();
-    public ObservableCollection<Switch> Switches { get; } = new();
-    public ObservableCollection<Signal> Signals { get; } = new();
-    
-    public TrackViewModel(IStationService stationService)
+    // Trains exposed for the Canvas ItemsControl in TrackView
+    public System.Collections.ObjectModel.ObservableCollection<TrainModel> Trains
+        => _trainService.Trains;
+
+    public TrackViewModel(IStationService stationService, ITrainService trainService)
     {
         _stationService = stationService;
-        InitializeComponents();
+        _trainService   = trainService;
+
         _stationService.StationStateUpdated += OnStationStateUpdated;
-    }
-    
-    private void InitializeComponents()
-    {
-        for (int i = 1; i <= 12; i++)
-            TrackSegments.Add(new TrackSegment { Name = $"D{i}", DetectorId = i });
-        for (int i = 1; i <= 8; i++)
-            Switches.Add(new Switch { Name = $"V{i}" });
-        for (int i = 1; i <= 12; i++)
-            Signals.Add(new Signal { Name = $"N{i}" });
+
+        _animTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+        _animTimer.Tick += OnAnimTick;
+        _animTimer.Start();
     }
 
-    private void OnStationStateUpdated(object sender, StationStateUpdatedEventArgs e)
+    private void OnStationStateUpdated(object? sender, StationStateUpdatedEventArgs e)
     {
-        Application.Current.Dispatcher.Invoke(() =>
-            {
-                StationState = e.State;
-            }
-        );
+        Application.Current.Dispatcher.Invoke(() => StationState = e.State);
+    }
+
+    private void OnAnimTick(object? sender, EventArgs e)
+    {
+        // AutoMode is owned by ControlPanelViewModel which writes it directly
+        // to TrainService — nothing to sync here
+        _trainService.Tick(StationState);
     }
 
     public void Dispose()
     {
-        if (_stationService != null)
-        {
-            _stationService.StationStateUpdated -= OnStationStateUpdated;
-        }
+        _animTimer.Stop();
+        _stationService.StationStateUpdated -= OnStationStateUpdated;
     }
 }

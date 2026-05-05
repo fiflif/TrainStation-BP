@@ -124,14 +124,14 @@
                 <!-- ═══════════════════════════════════════ -->
                 <!--  PLATFORMS                             -->
                 <!-- ═══════════════════════════════════════ -->
-                <Rectangle Canvas.Left="930" Canvas.Top="130"
-                           Width="530" Height="55"
+                <Rectangle Canvas.Left="945" Canvas.Top="220"
+                           Width="530" Height="115"
                            Stroke="#cccccc" StrokeThickness="2" Fill="Transparent"/>
-                <Rectangle Canvas.Left="930" Canvas.Top="615"
-                           Width="530" Height="55"
+                <Rectangle Canvas.Left="945" Canvas.Top="470"
+                           Width="530" Height="115"
                            Stroke="#cccccc" StrokeThickness="2" Fill="Transparent"/>
-                <TextBlock Canvas.Left="1130" Canvas.Top="148" Text="Nástupište 1" Foreground="#aaaacc" FontSize="20"/>
-                <TextBlock Canvas.Left="1130" Canvas.Top="630" Text="Nástupište 2" Foreground="#aaaacc" FontSize="20"/>
+                <TextBlock Canvas.Left="1150" Canvas.Top="267" Text="Nástupište 1" Foreground="#aaaacc" FontSize="20"/>
+                <TextBlock Canvas.Left="1150" Canvas.Top="517" Text="Nástupište 2" Foreground="#aaaacc" FontSize="20"/>
 
                 <!-- ════════════════════════════════════════════════════════════ -->
                 <!--  SIGNALS AND DETECTORS                                      -->
@@ -209,7 +209,7 @@
                 <Ellipse Canvas.Left="876" Canvas.Top="563" Width="14" Height="14" Fill="#00cc44"
                          Opacity="{Binding StationState.IsN6Active, Converter={StaticResource BoolToOpacity}}"/>
                 <Rectangle Canvas.Left="911" Canvas.Top="596" Width="18" Height="8" Fill="#ff8800"/>
-                <TextBlock Canvas.Left="888" Canvas.Top="608" Text="N6/D6" Foreground="#888899" FontSize="14"/>
+                <TextBlock Canvas.Left="898" Canvas.Top="608" Text="N6/D6" Foreground="#888899" FontSize="14"/>
 
                 <!-- ─── N7/D7 — Track 3 (Y=200) X=1480 — mast DOWN, arm RIGHT → ─── -->
                 <Line X1="1480" Y1="200" X2="1480" Y2="230" Stroke="#cccccc" StrokeThickness="2"/>
@@ -229,7 +229,7 @@
                 <Ellipse Canvas.Left="1510" Canvas.Top="373" Width="14" Height="14" Fill="#00cc44"
                          Opacity="{Binding StationState.IsN8Active, Converter={StaticResource BoolToOpacity}}"/>
                 <Rectangle Canvas.Left="1471" Canvas.Top="346" Width="18" Height="8" Fill="#ff8800"/>
-                <TextBlock Canvas.Left="1458" Canvas.Top="324" Text="N8/D8" Foreground="#888899" FontSize="14"/>
+                <TextBlock Canvas.Left="1485" Canvas.Top="324" Text="N8/D8" Foreground="#888899" FontSize="14"/>
 
                 <!-- ─── N9/D9 — Track 2 (Y=450) X=1480 — mast DOWN, arm RIGHT → ─── -->
                 <Line X1="1480" Y1="450" X2="1480" Y2="480" Stroke="#cccccc" StrokeThickness="2"/>
@@ -249,7 +249,7 @@
                 <Ellipse Canvas.Left="1510" Canvas.Top="623" Width="14" Height="14" Fill="#00cc44"
                          Opacity="{Binding StationState.IsN10Active, Converter={StaticResource BoolToOpacity}}"/>
                 <Rectangle Canvas.Left="1471" Canvas.Top="596" Width="18" Height="8" Fill="#ff8800"/>
-                <TextBlock Canvas.Left="1451" Canvas.Top="574" Text="N10/D10" Foreground="#888899" FontSize="14"/>
+                <TextBlock Canvas.Left="1485" Canvas.Top="574" Text="N10/D10" Foreground="#888899" FontSize="14"/>
 
                 <!-- ─── N11/D11 — Track 1 (Y=350) X=2250, faces LEFT ← — just right of V8 ─── -->
                 <Line X1="2250" Y1="320" X2="2250" Y2="350" Stroke="#cccccc" StrokeThickness="2"/>
@@ -324,6 +324,41 @@
                 <TextBlock Canvas.Left="1704" Canvas.Top="475" Text="V6" Foreground="#888899" FontSize="16"/>
                 <TextBlock Canvas.Left="1784" Canvas.Top="475" Text="V7" Foreground="#888899" FontSize="16"/>
                 <TextBlock Canvas.Left="2150" Canvas.Top="305" Text="V8" Foreground="#888899" FontSize="16"/>
+                
+                <!-- ═══════════════════════════════════════ -->
+                <!--  TRAINS                                -->
+                <!-- ═══════════════════════════════════════ -->
+                <ItemsControl ItemsSource="{Binding Trains}" IsHitTestVisible="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <Canvas/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Setter Property="Canvas.Left" Value="{Binding CanvasX}"/>
+                            <Setter Property="Canvas.Top"  Value="{Binding CanvasY}"/>
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Rectangle Width="{Binding Width}" Height="18"
+                                           Fill="{Binding Color}" RadiusX="3" RadiusY="3">
+                                    <Rectangle.RenderTransform>
+                                        <TranslateTransform X="-50" Y="-9"/>
+                                    </Rectangle.RenderTransform>
+                                </Rectangle>
+                                <TextBlock Text="{Binding DisplayName}"
+                                           Foreground="White" FontSize="11" FontWeight="Bold">
+                                    <TextBlock.RenderTransform>
+                                        <TranslateTransform X="-45" Y="-24"/>
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
             </Canvas>
         </Viewbox>
